@@ -36,17 +36,9 @@ fala exata for importante, ou se o usuário pedir transcrição literal:
 
 1. Rode `scripts/extrair_video.py <url>` (requer ffmpeg e yt-dlp;
    transcrição requer faster-whisper).
-2. Se `COBALT_API_URL` estiver definida no ambiente, o script tenta
-   primeiro baixar pela API dessa instância do Cobalt (com
-   `COBALT_API_KEY`, se configurada) e cai para o yt-dlp se falhar.
-   Cobalt só vale com instância própria/auto-hospedada ou com acesso
-   concedido pelo dono da instância: a instância pública
-   `api.cobalt.tools` tem proteção anti-bot e não é para uso por
-   outros projetos ou agentes sem permissão. Nunca tente contornar
-   essa proteção nem automatizar o site cobalt.tools pelo navegador.
-3. Analise os frames extraídos em ordem, junto com a transcrição
+2. Analise os frames extraídos em ordem, junto com a transcrição
    com timestamps gerada pelo script.
-4. Apague os arquivos temporários ao terminar.
+3. Apague os arquivos temporários ao terminar.
 
 ## Artigo longo (X Article) e thread
 

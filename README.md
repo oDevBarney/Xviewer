@@ -49,23 +49,6 @@ pip install yt-dlp faster-whisper   # ffmpeg precisa estar no sistema
 python .agents/skills/xviewer/scripts/extrair_video.py <url>
 ```
 
-### Cobalt (opcional)
-
-O script também sabe baixar pela API do [Cobalt](https://cobalt.tools/),
-que é open source e pode ser chamado por agentes via HTTP. Para isso,
-hospede sua própria instância (ou peça acesso ao dono de uma) e defina:
-
-```bash
-export COBALT_API_URL=http://localhost:9000   # sua instância
-export COBALT_API_KEY=...                     # se ela exigir chave
-python .agents/skills/xviewer/scripts/extrair_video.py <url>
-```
-
-Com `COBALT_API_URL` definida, o script tenta o Cobalt primeiro e cai
-para o yt-dlp se falhar. Atenção: a instância pública
-`api.cobalt.tools` tem proteção anti-bot e, segundo a documentação do
-projeto, não deve ser usada por outros projetos/agentes sem permissão
-explícita — por isso a skill não aponta para ela.
 
 ## Limites
 

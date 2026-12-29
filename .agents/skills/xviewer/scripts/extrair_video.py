@@ -1,85 +1,20 @@
 #!/usr/bin/env python3
 """Fluxo reserva da skill xviewer.
 
-Baixa um vídeo público (yt-dlp, ou Cobalt se configurado), extrai
-frames e áudio com ffmpeg e, se faster-whisper estiver instalado,
-transcreve com timestamps.
-
-Cobalt (opcional): defina COBALT_API_URL com a URL da SUA instância
-do Cobalt (auto-hospedada) e, se ela exigir, COBALT_API_KEY.
-A instância pública api.cobalt.tools tem proteção anti-bot e não é
-para uso por outros projetos/agentes sem permissão.
-
+Baixa um vídeo público com yt-dlp, extrai frames e áudio com ffmpeg
+e, se faster-whisper estiver instalado, transcreve com timestamps.
 Uso: python extrair_video.py <url> [--saida pasta] [--intervalo 4]
 """
 import argparse
-import json
-import os
 import shutil
 import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 
 
 def rodar(cmd):
     print("+", " ".join(cmd))
     subprocess.run(cmd, check=True)
-
-
-def baixar_arquivo(url, destino):
-    req = urllib.request.Request(url, headers={"User-Agent": "xviewer-skill"})
-    with urllib.request.urlopen(req, timeout=120) as resp, \
-            destino.open("wb") as f:
-        shutil.copyfileobj(resp, f)
-
-
-def baixar_cobalt(url, destino):
-    """Baixa via API de uma instância Cobalt própria. Levanta em erro."""
-    api = os.environ["COBALT_API_URL"].rstrip("/") + "/"
-    corpo = json.dumps({
-        "url": url,
-        "videoQuality": "720",
-        "downloadMode": "auto",
-    }).encode()
-    headers = {
-        "Accept": "application/json",
-        "Content-Type": "application/json",
-        "User-Agent": "xviewer-skill",
-    }
-    chave = os.environ.get("COBALT_API_KEY")
-    if chave:
-        headers["Authorization"] = f"Api-Key {chave}"
-    req = urllib.request.Request(api, data=corpo, headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        dados = json.loads(resp.read().decode())
-
-    status = dados.get("status")
-    if status in ("tunnel", "redirect"):
-        baixar_arquivo(dados["url"], destino)
-    elif status == "picker":
-        videos = [i for i in dados.get("picker", []) if i.get("type") == "video"]
-        if not videos:
-            raise RuntimeError("Cobalt retornou picker sem vídeo.")
-        baixar_arquivo(videos[0]["url"], destino)
-    elif status == "error":
-        codigo = dados.get("error", {}).get("code", "desconhecido")
-        raise RuntimeError(f"Cobalt retornou erro: {codigo}")
-    else:
-        raise RuntimeError(f"Resposta do Cobalt não suportada: {status}")
-
-
-def baixar(url, destino):
-    if os.environ.get("COBALT_API_URL"):
-        try:
-            print("Tentando baixar via Cobalt (instância configurada)...")
-            baixar_cobalt(url, destino)
-            return
-        except Exception as e:
-            print(f"Cobalt falhou ({e}); tentando yt-dlp...")
-    if not shutil.which("yt-dlp"):
-        sys.exit("Instale yt-dlp ou configure COBALT_API_URL.")
-    rodar(["yt-dlp", "-f", "mp4/best", "-o", str(destino), url])
 
 
 def main():
@@ -90,15 +25,16 @@ def main():
                         help="segundos entre frames (padrão: 4)")
     args = parser.parse_args()
 
-    if not shutil.which("ffmpeg"):
-        sys.exit("Instale ffmpeg antes de usar o fluxo reserva.")
+    for ferramenta in ("yt-dlp", "ffmpeg"):
+        if not shutil.which(ferramenta):
+            sys.exit(f"Instale {ferramenta} antes de usar o fluxo reserva.")
 
     saida = Path(args.saida)
     frames = saida / "frames"
     frames.mkdir(parents=True, exist_ok=True)
     video = saida / "video.mp4"
 
-    baixar(args.url, video)
+    rodar(["yt-dlp", "-f", "mp4/best", "-o", str(video), args.url])
     rodar(["ffmpeg", "-y", "-i", str(video),
            "-vf", f"fps=1/{args.intervalo}", str(frames / "frame-%04d.jpg")])
     audio = saida / "audio.wav"
