@@ -33,6 +33,10 @@ Depois é só mandar o link e pedir, por exemplo:
   do autor de citações e comentários.
 - **Resposta:** separa o que foi observado do que foi inferido e avisa
   quando a leitura foi parcial (login, paywall, truncamento).
+- **Idioma:** responde e traduz para o idioma do usuário (pt-BR por
+  padrão para quem escreve em português, ou o idioma que ele pedir),
+  traduzindo título, textos na tela e falas, sem traduzir comandos,
+  código, hashtags e nomes de ferramentas.
 
 ## Fluxo reserva de vídeo (opcional)
 

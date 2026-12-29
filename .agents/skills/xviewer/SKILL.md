@@ -1,6 +1,6 @@
 ---
 name: xviewer
-description: Lê conteúdo público do X/Twitter a partir de um link — vídeos, artigos longos (X Articles), threads e posts — usando o navegador, legendas e amostragem visual, e resume com timestamps ou estrutura do texto. Use quando o usuário mandar um link do X (ou de um artigo/vídeo em geral) e pedir para ver, ler, resumir, explicar ou extrair o passo a passo.
+description: Lê conteúdo público do X/Twitter a partir de um link — vídeos, artigos longos (X Articles), threads e posts — usando o navegador, legendas e amostragem visual, resume com timestamps ou estrutura do texto e traduz para o idioma do usuário. Use quando o usuário mandar um link do X (ou de um artigo/vídeo em geral) e pedir para ver, ler, resumir, traduzir, explicar ou extrair o passo a passo.
 ---
 
 # Xviewer — ler vídeos e artigos a partir de um link
@@ -67,6 +67,31 @@ fala exata for importante, ou se o usuário pedir transcrição literal:
 
 O mesmo fluxo vale para artigos fora do X: abrir, expandir, rolar até
 o fim e mapear a estrutura antes de resumir.
+
+## Idioma e tradução
+
+- Responda sempre no idioma do usuário, mesmo que o conteúdo esteja
+  em outro idioma. Se o usuário escreve em português, a resposta é em
+  pt-BR; se ele pedir outro idioma ("traduz pra inglês", "resume em
+  espanhol"), use o idioma pedido.
+- Traduza título, subtítulos, textos na tela e falas/legendas
+  relevantes. Não deixe trechos importantes no idioma original sem
+  tradução.
+- Na primeira menção de um termo técnico ou nome próprio do conteúdo,
+  mostre a tradução seguida do original entre parênteses, ex.:
+  "bolsas de dinheiro marcado (marked bills)". Depois use só a tradução.
+- Não traduza o que precisa ficar exato: comandos, código, nomes de
+  ferramentas/produtos, hashtags, @usuários e URLs.
+- Citações curtas vão traduzidas; se a citação for o ponto central,
+  mostre também o original logo abaixo.
+- Números, valores e unidades: mantenha os originais e, quando ajudar,
+  acrescente a conversão (ex.: moeda, milhas → km).
+- Se a tradução for livre ou um trecho for ambíguo no original, avise
+  em vez de fingir precisão.
+- Se o usuário pedir a tradução completa de um artigo, traduza seção
+  por seção seguindo a estrutura do autor — sem reproduzir o texto
+  inteiro quando ele for longo e protegido; nesse caso, traduza o
+  resumo detalhado e ofereça traduzir trechos específicos.
 
 ## Como responder
 
